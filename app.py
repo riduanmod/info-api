@@ -191,11 +191,13 @@ def format_response(data: dict) -> dict:
     }
 
 # === API Routes ===
-@app.route('/get', methods=['GET'])
-async def get_account_info():
-    uid = request.args.get('uid')
-    if not uid or not uid.isdigit():
-        return jsonify({"error": "Please provide a valid numeric UID."}), 400
+@app.route('/', methods=['GET'])
+def home():
+    return jsonify({
+        "status": "success", 
+        "message": "API is running perfectly! Use /get?uid=YOUR_UID to fetch account data."
+    }), 200
+
     
     try:
         region = "ME"
